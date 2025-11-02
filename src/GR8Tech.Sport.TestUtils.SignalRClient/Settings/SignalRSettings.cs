@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GR8Tech.TestUtils.SignalRClient.Common;
+using GR8Tech.Sport.TestUtils.SignalRClient.Common;
 
-namespace GR8Tech.TestUtils.SignalRClient.Settings
+namespace GR8Tech.Sport.TestUtils.SignalRClient.Settings
 {
     internal class SignalRSettings
     {

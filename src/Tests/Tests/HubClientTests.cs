@@ -1,19 +1,16 @@
-using GR8Tech.TestUtils.SignalRClient.Abstractions;
-using GR8Tech.TestUtils.SignalRClient.Common;
-using GR8Tech.TestUtils.SignalRClient.Common.Logging;
-using GR8Tech.TestUtils.SignalRClient.Implementation;
-using GR8Tech.TestUtils.SignalRClient.Settings;
+using GR8Tech.Sport.TestUtils.SignalRClient.Abstractions;
+using GR8Tech.Sport.TestUtils.SignalRClient.Common;
+using GR8Tech.Sport.TestUtils.SignalRClient.Implementation;
+using GR8Tech.Sport.TestUtils.SignalRClient.Settings;
 using Microsoft.AspNetCore.TestHost;
 using NUnit.Framework;
 using Tests.SetUpFixtures;
 using TestService.Hubs;
-using ILogger = Serilog.ILogger;
 
 namespace Tests.Tests;
 
 public class HubClientTests : TestBase
 {
-    private ILogger _logger = SerilogDecorator.Logger.ForContext<HubClientTests>();
     private ISignalRClientFactory _signalRClientFactory = new SignalRClientFactory();
     private TestServer _testServer = GlobalSetUp.TestServiceFactory.Server;
 

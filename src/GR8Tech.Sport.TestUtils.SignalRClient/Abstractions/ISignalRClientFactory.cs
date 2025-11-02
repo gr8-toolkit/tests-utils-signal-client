@@ -1,9 +1,10 @@
 using System;
-using GR8Tech.TestUtils.SignalRClient.Settings;
+using System.Collections.Generic;
+using GR8Tech.Sport.TestUtils.SignalRClient.Settings;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.AspNetCore.TestHost;
 
-namespace GR8Tech.TestUtils.SignalRClient.Abstractions;
+namespace GR8Tech.Sport.TestUtils.SignalRClient.Abstractions;
 
 public interface ISignalRClientFactory
 {
@@ -16,13 +17,15 @@ public interface ISignalRClientFactory
     /// <param name="jsonOptions">Action to change the config of Json serializer</param>
     /// <param name="newtonsoftJsonOptions">Action to change the config of NewtonsoftJson serializer</param>
     /// <param name="messagePackOptions">Action to change the config of MessagePack serializer</param>
+    /// <param name="queryParams">Add queryParams to client</param>
     /// <returns>Created HubClient</returns>
     IHubClient CreateClient(
         string? connectionName = null,
         TestServer? testServer = null,
         Action<JsonHubProtocolOptions> jsonOptions = null!,
         Action<NewtonsoftJsonHubProtocolOptions> newtonsoftJsonOptions = null!,
-        Action<MessagePackHubProtocolOptions> messagePackOptions = null!);
+        Action<MessagePackHubProtocolOptions> messagePackOptions = null!,
+        Dictionary<string, string> queryParams = null!);
 
     /// <summary>
     /// Creates HubClient based on a connection config passed directly from the code, not from settings json file
@@ -38,5 +41,7 @@ public interface ISignalRClientFactory
         TestServer? testServer = null,
         Action<JsonHubProtocolOptions> jsonOptions = null!,
         Action<NewtonsoftJsonHubProtocolOptions> newtonsoftJsonOptions = null!,
-        Action<MessagePackHubProtocolOptions> messagePackOptions = null!);
+        Action<MessagePackHubProtocolOptions> messagePackOptions = null!,
+        Dictionary<string, string> queryParams = null!);
+    
 }

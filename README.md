@@ -1,15 +1,18 @@
-# GR8Tech.TestUtils.SignalRClient
+# GR8Tech.Sport.TestUtils.SignalRClient
 
-Author: Mykola Panasiuk
+**Authors: Mykola Panasiuk, Oleh Remishevskyi, Oleh Kutafin**
+
+[[_TOC_]]
 
 ## TL;DR
-This repository contains primary the source code for building NuGet package to Open Source:
-- **GR8Tech.TestUtils.SignalRClient**
+This repository contains primary the source code of the NuGet package:
+- **GR8Tech.Sport.TestUtils.SignalRClient**
 
-This client is developed to communicate with HubServer based on **Microsoft.AspNetCore.SingleR.Client** through WebSockets. It contains such interfaces:
+This NuGet is developed to communicate with HubServer based on **Microsoft.AspNetCore.SingleR.Client** through WebSockets. It contains such interfaces:
 - `SignalRClientFactory : ISignalRClientFactory`
 - `HubClient : IHubClient`
 - `Subscription<T> : ISubscription<T>`
+
 
 ### Key features
 
@@ -88,7 +91,7 @@ All examples below will be shown for next settings json file:
     "MinimumLevel": {
       "Default": "Debug",
       "Override": {
-        "GR8Tech.TestUtils.SignalRClient.Implementation": "Information"
+        "GR8Tech.Sport.TestUtils.SignalRClient.Implementation": "Information"
       }
     }
   },

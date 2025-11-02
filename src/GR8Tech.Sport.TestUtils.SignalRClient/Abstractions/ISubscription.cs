@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using GR8Tech.TestUtils.SignalRClient.Common.Contracts;
+using GR8Tech.Sport.TestUtils.SignalRClient.Common.Contracts;
 
-namespace GR8Tech.TestUtils.SignalRClient.Abstractions;
+namespace GR8Tech.Sport.TestUtils.SignalRClient.Abstractions;
 
 public interface ISubscription<T> : ISubscribable
 {

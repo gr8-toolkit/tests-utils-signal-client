@@ -2,15 +2,15 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using GR8Tech.TestUtils.SignalRClient.Abstractions;
-using GR8Tech.TestUtils.SignalRClient.Common.Contracts;
-using GR8Tech.TestUtils.SignalRClient.Common.Logging;
-using GR8Tech.TestUtils.SignalRClient.Implementation.Features;
-using GR8Tech.TestUtils.SignalRClient.Settings;
+using GR8Tech.Sport.TestUtils.SignalRClient.Abstractions;
+using GR8Tech.Sport.TestUtils.SignalRClient.Common.Contracts;
+using GR8Tech.Sport.TestUtils.SignalRClient.Implementation.Features;
+using GR8Tech.Sport.TestUtils.SignalRClient.Settings;
 using Microsoft.AspNetCore.SignalR.Client;
 using Serilog;
 
-namespace GR8Tech.TestUtils.SignalRClient.Implementation.Client
+
+namespace GR8Tech.Sport.TestUtils.SignalRClient.Implementation.Client
 {
     internal class HubClient : IHubClient
     {
@@ -24,28 +24,17 @@ namespace GR8Tech.TestUtils.SignalRClient.Implementation.Client
 
         internal HubClient(HubConnection connection, int? bufferSize, WaiterSettings? waiterSettings)
         {
-            InitializeLogger(HubClientId);
-
             Connection = connection;
             _bufferSize = bufferSize;
             _waiterSettings = waiterSettings;
-        }
-
-        private void InitializeLogger(string hubClientId)
-        {
-            _logger = Log.Logger
-                .ForContext<HubClient>()
-                .AddPrefix("HubClient")
-                .AddHiddenPrefix(hubClientId);
+            _logger = Log.ForContext<HubClient>();
         }
 
         public async Task ConnectAsync()
         {
             await Connection.StartAsync();
             HubClientId = Guid.NewGuid().ToString("N");
-            InitializeLogger(HubClientId);
 
-            _logger.Information("Client has connected");
         }
 
         public async Task DisconnectAsync()
@@ -61,7 +50,6 @@ namespace GR8Tech.TestUtils.SignalRClient.Implementation.Client
             _logger.Information("Client has disconnected and removed all subscriptions");
 
             HubClientId = null!;
-            InitializeLogger(HubClientId);
         }
 
         public void Dispose()

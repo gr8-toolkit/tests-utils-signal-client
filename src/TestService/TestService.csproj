@@ -21,12 +21,4 @@
         <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0"/>
     </ItemGroup>
 
-    <ItemGroup>
-      <ProjectReference Include="..\GR8Tech.TestUtils.SignalRClient\GR8Tech.TestUtils.SignalRClient.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <ProjectReference Include="..\GR8Tech.TestUtils.SignalRClient\GR8Tech.TestUtils.SignalRClient.csproj" />
-    </ItemGroup>
-
 </Project>

@@ -2,11 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using GR8Tech.TestUtils.SignalRClient.Abstractions;
-using GR8Tech.TestUtils.SignalRClient.Common;
-using GR8Tech.TestUtils.SignalRClient.Common.Logging;
-using GR8Tech.TestUtils.SignalRClient.Implementation.Client;
-using GR8Tech.TestUtils.SignalRClient.Settings;
+using GR8Tech.Sport.TestUtils.SignalRClient.Abstractions;
+using GR8Tech.Sport.TestUtils.SignalRClient.Common;
+using GR8Tech.Sport.TestUtils.SignalRClient.Settings;
+using GR8Tech.Sport.TestUtils.SignalRClient.Implementation.Client;
 using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.AspNetCore.SignalR.Client;
@@ -14,7 +13,7 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 
-namespace GR8Tech.TestUtils.SignalRClient.Implementation;
+namespace GR8Tech.Sport.TestUtils.SignalRClient.Implementation;
 
 public class SignalRClientFactory : ISignalRClientFactory
 {
@@ -24,8 +23,7 @@ public class SignalRClientFactory : ISignalRClientFactory
     public SignalRClientFactory()
     {
         _logger = Log.Logger
-            .ForContext<SignalRClientFactory>()
-            .AddPrefix($"{nameof(SignalRClientFactory)}");
+            .ForContext<SignalRClientFactory>();
 
         try
         {
@@ -46,11 +44,12 @@ public class SignalRClientFactory : ISignalRClientFactory
         TestServer? testServer = null,
         Action<JsonHubProtocolOptions> jsonOptions = null!,
         Action<NewtonsoftJsonHubProtocolOptions> newtonsoftJsonOptions = null!,
-        Action<MessagePackHubProtocolOptions> messagePackOptions = null!)
+        Action<MessagePackHubProtocolOptions> messagePackOptions = null!,
+        Dictionary<string, string> customHeaders = null!)
     {
         if (string.IsNullOrEmpty(connectionName) && _connections.Count == 0)
             throw new Exception("There is no Connection defined in the factory. Create client with ConnectionConfig");
-
+        
         if (string.IsNullOrEmpty(connectionName) && _connections.Count > 1)
             throw new Exception("There are more than 1 Connection defined in the factory. Please provide a name");
 
@@ -64,7 +63,7 @@ public class SignalRClientFactory : ISignalRClientFactory
         else
             config = _connections.First(x => x.Key == connectionName).Value;
 
-        return BuildHubClient(config, testServer, jsonOptions, newtonsoftJsonOptions, messagePackOptions);
+        return BuildHubClient(config, testServer, jsonOptions, newtonsoftJsonOptions, messagePackOptions, customHeaders);
     }
 
     public IHubClient CreateClient(
@@ -72,9 +71,19 @@ public class SignalRClientFactory : ISignalRClientFactory
         TestServer? testServer = null,
         Action<JsonHubProtocolOptions> jsonOptions = null!,
         Action<NewtonsoftJsonHubProtocolOptions> newtonsoftJsonOptions = null!,
-        Action<MessagePackHubProtocolOptions> messagePackOptions = null!)
+        Action<MessagePackHubProtocolOptions> messagePackOptions = null!,
+        Dictionary<string, string> customHeaders = null!)
     {
-        return BuildHubClient(config, testServer, jsonOptions, newtonsoftJsonOptions, messagePackOptions);
+        return BuildHubClient(config, testServer, jsonOptions, newtonsoftJsonOptions, messagePackOptions, customHeaders);
+    }
+    
+    private string AddQueryParams(Dictionary<string, string>? customHeaders)
+    {
+        if (customHeaders == null) return string.Empty;
+
+         var queryParams = "?"+string.Join("&", customHeaders.Select(q => $"{q.Key}={q.Value}"));
+
+         return queryParams;
     }
 
     private IHubClient BuildHubClient(
@@ -82,12 +91,13 @@ public class SignalRClientFactory : ISignalRClientFactory
         TestServer? testServer = null,
         Action<JsonHubProtocolOptions> jsonOptions = null!,
         Action<NewtonsoftJsonHubProtocolOptions> newtonsoftJsonOptions = null!,
-        Action<MessagePackHubProtocolOptions> messagePackOptions = null!)
+        Action<MessagePackHubProtocolOptions> messagePackOptions = null!,
+        Dictionary<string, string> queryParams = null!)
     {
         var connectionBuilder = new HubConnectionBuilder();
 
         if (testServer == null)
-            connectionBuilder.WithUrl(config.Url, opts =>
+            connectionBuilder.WithUrl(config.Url + AddQueryParams(queryParams), opts =>
             {
                 opts.Transports = HttpTransportType.WebSockets;
                 opts.SkipNegotiation = true;
@@ -96,8 +106,8 @@ public class SignalRClientFactory : ISignalRClientFactory
         {
             var configUri = new Uri(config.Url);
             var uri = new Uri(testServer.BaseAddress, configUri.AbsolutePath);
-
-            connectionBuilder.WithUrl(uri, opts =>
+            
+            connectionBuilder.WithUrl(uri + AddQueryParams(queryParams), opts =>
             {
                 opts.Transports = HttpTransportType.WebSockets;
                 opts.SkipNegotiation = true;
@@ -115,14 +125,15 @@ public class SignalRClientFactory : ISignalRClientFactory
                 _ = jsonOptions == null!
                     ? connectionBuilder.AddJsonProtocol()
                     : connectionBuilder.AddJsonProtocol(jsonOptions);
+                
                 break;
             case MessageProtocol.NewtonsoftJson:
-                _ = jsonOptions == null!
+                _ = newtonsoftJsonOptions == null!
                     ? connectionBuilder.AddNewtonsoftJsonProtocol()
                     : connectionBuilder.AddNewtonsoftJsonProtocol(newtonsoftJsonOptions);
                 break;
             case MessageProtocol.MessagePack:
-                _ = jsonOptions == null!
+                _ = messagePackOptions == null!
                     ? connectionBuilder.AddMessagePackProtocol()
                     : connectionBuilder.AddMessagePackProtocol(messagePackOptions);
                 break;

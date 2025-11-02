@@ -1,4 +1,4 @@
-namespace GR8Tech.TestUtils.SignalRClient.Common
+namespace GR8Tech.Sport.TestUtils.SignalRClient.Common
 {
     public enum MessageProtocol
     {

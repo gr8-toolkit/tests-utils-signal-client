@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Polly;
 
-namespace GR8Tech.TestUtils.SignalRClient.Common
+namespace GR8Tech.Sport.TestUtils.SignalRClient.Common
 {
     internal static class PollyPolicies
     {

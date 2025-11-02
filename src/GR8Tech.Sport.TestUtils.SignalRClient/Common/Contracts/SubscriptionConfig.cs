@@ -1,7 +1,7 @@
-using GR8Tech.TestUtils.SignalRClient.Settings;
+using GR8Tech.Sport.TestUtils.SignalRClient.Settings;
 using Microsoft.AspNetCore.SignalR.Client;
 
-namespace GR8Tech.TestUtils.SignalRClient.Common.Contracts;
+namespace GR8Tech.Sport.TestUtils.SignalRClient.Common.Contracts;
 
 internal class SubscriptionConfig
 {

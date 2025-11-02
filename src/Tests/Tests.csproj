@@ -22,11 +22,10 @@
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
         <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="6.0.25" />
-        <PackageReference Include="Serilog" Version="3.1.1" />
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\GR8Tech.TestUtils.SignalRClient\GR8Tech.TestUtils.SignalRClient.csproj" />
+      <ProjectReference Include="..\GR8Tech.Sport.TestUtils.SignalRClient\GR8Tech.Sport.TestUtils.SignalRClient.csproj" />
       <ProjectReference Include="..\TestService\TestService.csproj" />
     </ItemGroup>
 

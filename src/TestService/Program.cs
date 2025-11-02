@@ -1,4 +1,3 @@
-using GR8Tech.TestUtils.SignalRClient.Common.Logging;
 using Serilog;
 using TestService.Hubs;
 
@@ -9,8 +8,7 @@ public class Program
     public static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
-
-        Log.Logger = SerilogDecorator.Logger;
+        
         builder.Logging.ClearProviders();
         builder.Logging.AddSerilog(Log.Logger);
         builder.Services.AddSingleton(Log.Logger);

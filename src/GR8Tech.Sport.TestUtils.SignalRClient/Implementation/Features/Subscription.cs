@@ -4,15 +4,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using GR8Tech.TestUtils.SignalRClient.Abstractions;
-using GR8Tech.TestUtils.SignalRClient.Common;
-using GR8Tech.TestUtils.SignalRClient.Common.Contracts;
-using GR8Tech.TestUtils.SignalRClient.Common.Logging;
-using GR8Tech.TestUtils.SignalRClient.Settings;
+using GR8Tech.Sport.TestUtils.SignalRClient.Abstractions;
+using GR8Tech.Sport.TestUtils.SignalRClient.Common;
+using GR8Tech.Sport.TestUtils.SignalRClient.Common.Contracts;
+using GR8Tech.Sport.TestUtils.SignalRClient.Settings;
 using Microsoft.AspNetCore.SignalR.Client;
 using Serilog;
 
-namespace GR8Tech.TestUtils.SignalRClient.Implementation.Features;
+namespace GR8Tech.Sport.TestUtils.SignalRClient.Implementation.Features;
 
 internal class Subscription<T> : ISubscription<T>
 {
@@ -39,11 +38,7 @@ internal class Subscription<T> : ISubscription<T>
         object[] args)
     {
         _logger = Log.Logger
-            .ForContext<Subscription<T>>()
-            .AddPayload("HubConnectionId", subscriptionConfig.ConnectionId)
-            .AddPayload("SubscriptionName", subscriptionName)
-            .AddPayload("MethodName", methodName)
-            .AddPrefix("HubClient/Subscription");
+            .ForContext<Subscription<T>>();
 
         var waiter = subscriptionConfig.WaiterSettings ?? new WaiterSettings();
         _waiterInterval = waiter.Interval ?? TimeSpan.FromSeconds(1);
@@ -214,9 +209,7 @@ internal class Subscription<T> : ISubscription<T>
 
                 if (_bufferSize == 0)
                 {
-                    _logger
-                        .AddPayload("message", item)
-                        .Information("Received a new message (skipped), offset: \"{offset}\"", _messageOffset);
+                    _logger.Information("Received a new message (skipped), offset: \"{offset}\"", _messageOffset);
 
                     continue;
                 }
@@ -232,9 +225,7 @@ internal class Subscription<T> : ISubscription<T>
                 {
                     _messages.AddOrUpdate(GetIndex(), messageHolder, (oldIndex, oldMessage) => messageHolder);
 
-                    _logger
-                        .AddPayload("message", item)
-                        .Information("Received a new message (saved), offset: \"{offset}\"", _messageOffset);
+                    _logger.Information("Received a new message (saved), offset: \"{offset}\"", _messageOffset);
                 }
             }
         }

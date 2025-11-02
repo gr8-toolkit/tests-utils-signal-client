@@ -1,6 +1,6 @@
 using System;
 
-namespace GR8Tech.TestUtils.SignalRClient.Common.Contracts;
+namespace GR8Tech.Sport.TestUtils.SignalRClient.Common.Contracts;
 
 public sealed class MessageHolder<T>
 {

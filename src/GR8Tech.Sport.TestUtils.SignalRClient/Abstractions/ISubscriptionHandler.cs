@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace GR8Tech.TestUtils.SignalRClient.Abstractions
+namespace GR8Tech.Sport.TestUtils.SignalRClient.Abstractions
 {
     public interface ISubscriptionHandler
     {
